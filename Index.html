@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Маникюр | Красота ваших рук</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Montserrat',sans-serif;
+    background:#fff7fb;
+    color:#444;
+    line-height:1.6;
+}
+
+header{
+    height:100vh;
+    background:
+        linear-gradient(rgba(255,192,203,.45),rgba(255,182,193,.55)),
+        url("https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1600&q=80") center/cover;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:#fff;
+}
+
+.hero{
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(10px);
+    padding:45px;
+    border-radius:25px;
+    max-width:650px;
+}
+
+.hero h1{
+    font-size:54px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:20px;
+    margin-bottom:35px;
+}
+
+.btn{
+    display:inline-block;
+    padding:18px 38px;
+    background:#ff4f9b;
+    color:#fff;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#ff2e87;
+    transform:translateY(-3px);
+}
+
+section{
+    max-width:1100px;
+    margin:auto;
+    padding:80px 20px;
+}
+
+h2{
+    text-align:center;
+    color:#d63384;
+    font-size:38px;
+    margin-bottom:45px;
+}
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#fff;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.service{
+    display:flex;
+    justify-content:space-between;
+    margin:12px 0;
+    border-bottom:1px solid #f2d6e4;
+    padding-bottom:10px;
+}
+
+.price{
+    color:#d63384;
+    font-weight:700;
+}
+
+.form{
+    background:linear-gradient(135deg,#ffd4e5,#ffeaf3);
+    border-radius:25px;
+    padding:45px;
+    text-align:center;
+    max-width:650px;
+    margin:auto;
+}
+
+input{
+    width:100%;
+    padding:18px;
+    margin:15px 0;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:50px;
+    background:#ff4f9b;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    font-weight:700;
+    transition:.3s;
+}
+
+button:hover{
+    background:#ff2e87;
+}
+
+footer{
+    background:#ffd4e5;
+    text-align:center;
+    padding:25px;
+    color:#8a3a5c;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <div class="hero">
+        <h1>Маникюр вашей мечты</h1>
+        <p>Красивые ногти • Стерильные инструменты • Индивидуальный подход</p>
+
+        <a href="#booking" class="btn">
+            Записаться онлайн
+        </a>
+    </div>
+</header>
+
+<section>
+    <h2>Прайс</h2>
+
+    <div class="services">
+
+        <div class="card">
+
+            <div class="service">
+                <span>Маникюр</span>
+                <span class="price">2000 ₽</span>
+            </div>
+
+            <div class="service">
+                <span>Маникюр без покрытия</span>
+                <span class="price">1500 ₽</span>
+            </div>
+
+            <div class="service">
+                <span>Наращивание 1–3 длины</span>
+                <span class="price">2300 ₽</span>
+            </div>
+
+            <div class="service">
+                <span>Наращивание 3–6 длины</span>
+                <span class="price">2600 ₽</span>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="service">
+                <span>Педикюр без покрытия</span>
+                <span class="price">2700 ₽</span>
+            </div>
+
+            <div class="service">
+                <span>Педикюр</span>
+                <span class="price">3400 ₽</span>
+            </div>
+
+            <div class="service">
+                <span>Дизайн лёгкий</span>
+                <span class="price">300 ₽</span>
+            </div>
+
+            <div class="service">
+                <span>Дизайн сложный</span>
+                <span class="price">650 ₽</span>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section id="booking">
+
+    <h2>Записаться онлайн</h2>
+
+    <div class="form">
+
+        <p style="margin-bottom:25px;font-size:18px;">
+            Оставьте номер телефона, и я свяжусь с вами для подтверждения записи.
+        </p>
+
+        <form onsubmit="sendForm(event)">
+            <input
+                type="text"
+                placeholder="Ваше имя"
+                required>
+
+            <input
+                type="tel"
+                id="phone"
+                placeholder="+7 (___) ___-__-__"
+                required>
+
+            <button type="submit">
+                Записаться онлайн
+            </button>
+        </form>
+
+    </div>
+
+</section>
+
+<footer>
+    © 2026 • Мастер маникюра • Красота начинается с ухоженных рук 💅
+</footer>
+
+<script>
+function sendForm(event){
+    event.preventDefault();
+
+    const phone = document.getElementById("phone").value;
+
+    alert("Спасибо! Ваша заявка принята.\nМы скоро свяжемся с вами по номеру: " + phone);
+}
+</script>
+
+</body>
+</html>
